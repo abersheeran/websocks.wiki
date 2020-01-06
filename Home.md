@@ -36,7 +36,7 @@ version: '3.3'
 services:
   websocks:
     image: abersheeran/websocks
-    command: websocks client -S USERNAME:PASSWORD@HOST:PORT
+    command: websocks client -S USERNAME:PASSWORD@HOST:PORT 0.0.0.0 3128
     ports:
       - "3128:3128"
     restart: always
