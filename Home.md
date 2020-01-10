@@ -1,58 +1,55 @@
-## 使用说明
+## Install
 
-websocks 分两个部分： `client` 与 `server`。
+需在版本大于 3.6 的 Python 上安装。Windows/MacOS/Linux 均可。
 
-### 第一步
-
-#### 普通启动命令
-
-首先需要使用 `pip install websocks` 安装。
-
-然后可以使用启动命令：
-
-- 启动服务端使用： `websocks server -U USERNAME:PASSWORD -U OTHERUSER:PASSWORD`
-
-- 启动客户端使用： `websocks client -S USERNAME:PASSWORD@HOST:PORT`
-
-#### 通过 docker 启动
-
-如果你的PC/服务器上没有安装 Python3.6+，并且你并不想安装，那么可以使用 docker 去启动 websocks。
-
-以下分别为服务端和客户端的 `docker-compose.yml` 样例。
-
-```python
-version: '3.3'
-services:
-  websocks:
-    image: abersheeran/websocks
-    command: websocks server -U USERNAME:PASSWORD -U OTHERUSER:PASSWORD
-    ports:
-      - "127.0.0.1:8765:8765"
-    restart: always
+```shell
+pip install -U websocks --user
 ```
 
-```python
-version: '3.3'
-services:
-  websocks:
-    image: abersheeran/websocks
-    command: websocks client -S USERNAME:PASSWORD@HOST:PORT 0.0.0.0 3128
-    ports:
-      - "3128:3128"
-    restart: always
+## Command
+
+websocks 下有两个子命令——`client`、`server`
+
+```shell
+> websocks client --help
+
+Usage: websocks client [OPTIONS] [ADDRESS]...
+
+Options:
+  -P, --policy [AUTO|PROXY]
+  -S, --server TEXT          USERNAME:PASSWORD@HOST:PORT  [required]
+  -R, --rulefile TEXT        rule file absolute path
+  --help                     Show this message and exit.
 ```
 
-如果你不懂 docker，也没关系，你只需要安装好 docker 与 docker-compose。然后在任意路径创建 `docker-compose.yml` 文件，写入如上内容并将一些需要你自己填写的部分替换。最后在同一目录下执行 `docker-compose up -d`，服务将能启动。
+* `-P`: 决定 websocks client 的代理策略，默认为 AUTO。PROXY 模式为全部代理，此情况下任何经过 websocks client 的网络流量都会通过远程服务器转发。AUTO 模式则更适合普通上网需求，请参考[代理策略](https://github.com/abersheeran/websocks/wiki/%E4%BB%A3%E7%90%86%E8%A7%84%E5%88%99)。
 
-需要更新时，使用 `docker-compose pull; docker-compose up -d` 命令即可。
+* `-R` 除 websocks 默认的黑白名单文件外，还可以指定自己的代理规则文件以适应不同网络环境。一般来说，不需要使用此选项。
 
-### 第二步
+* `-S` 指定远程服务器，格式为 `USERNAME:PASSWORD@HOST:PORT`
 
-在启动服务端后，应使用 nginx、caddy 等反向代理服务器进行反向代理，并配置 SSL 证书。如果能够配置 CDN 代理 websocket 连接，那是最好的。
+除上述选项外，还有命令行参数 `ADDRESS`，由于 `websocks client` 默认监听 `127.0.0.1:3128`，在某些情况下可能不适用，可以使用此参数更改监听的地址。例如 `websocks client -S USERNAME:PASSWORD@HOST:PORT 0.0.0.0 9999`
 
-在启动客户端后，可使用 [proxifier](https://www.proxifier.com/) 等工具将本地 TCP 走 websocks 在本地建立的 socks5 代理。**websocks 并不会愚蠢的把你所有数据流量都通过远程服务器发送，所以尽可放心。**
+```shell
+> websocks server --help
+Usage: websocks server [OPTIONS] [ADDRESS]...
 
-## 将要做的
+Options:
+  -U, --userpass TEXT  USERNAME:PASSWORD  [required]
+  --help               Show this message and exit.
+```
+
+* `-U` 指定服务器允许的用户名密码。允许多次使用以启用多个用户：`websocks server -U USERNAME:PASSWORD -U OTHERUSER:PASSWORD`。
+
+与 `websocks client` 相同，`websocks server` 也允许使用 `ADDRESS` 参数更改默认的监听地址 `0.0.0.0 8765`。
+
+## Security
+
+在启动服务端后，应使用 nginx、caddy 等反向代理服务器进行反向代理，并**配置 SSL 证书**。
+
+如果能够配置 CDN 代理 websocket 连接，那是最好的。
+
+## TODO
 
 - [ ] 实现 UDP 支持。
 
