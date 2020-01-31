@@ -6,6 +6,12 @@
 pip install -U websocks --user
 ```
 
+或者直接从 Github 上安装最新版本（不稳定）
+
+```
+pip install -U git+https://github.com/abersheeran/websocks --user
+```
+
 ## Command
 
 websocks 下有两个子命令——`client`、`server`
