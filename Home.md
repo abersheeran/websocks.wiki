@@ -51,9 +51,7 @@ Options:
 
 ## Security
 
-在启动服务端后，应使用 nginx、caddy 等反向代理服务器进行反向代理，并**配置 TSL 证书**。
-
-如果能够配置 CDN 代理 websocket 连接，那是最好的。
+应使用 nginx、caddy 等反向代理服务器进行反向代理(使用 WebSocket 的反向代理配置即可)，并**配置 TSL 证书**。
 
 ## TODO
 
