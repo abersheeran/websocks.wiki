@@ -2,7 +2,7 @@
 
 docker 镜像的版本号与 GitHub/PyPi 上代码版本号保持一致，不指定版本号则默认使用最新版。如果你不懂网络编程，不推荐使用最新版的代码。
 
-以下为 Server/Client 的使用样例
+以下为 Server 的使用样例
 
 ## Server
 
