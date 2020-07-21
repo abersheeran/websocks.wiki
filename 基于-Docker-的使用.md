@@ -16,16 +16,3 @@ services:
       - "127.0.0.1:8765:8765"
     restart: always
 ```
-
-## Client
-
-```python
-version: '3'
-services:
-  websocks:
-    image: abersheeran/websocks
-    command: websocks client -S USERNAME:PASSWORD@HOST:PORT 0.0.0.0 3128
-    ports:
-      - "127.0.0.1:3128:3128"
-    restart: always
-```
