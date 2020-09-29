@@ -23,7 +23,7 @@ websocks 下有两个子命令——`client`、`server`
 
 Usage: websocks client [OPTIONS] [ADDRESS]...
 
-  run a socks5 server as websocks client
+  run a http server as websocks client
 
 Options:
   -P, --proxy-policy [AUTO|PROXY|DIRECT|GFW]
