@@ -16,25 +16,41 @@ pip install -U git+https://github.com/abersheeran/websocks --user
 
 websocks 下有两个子命令——`client`、`server`
 
+### Client
+
 ```shell
 > websocks client --help
 
 Usage: websocks client [OPTIONS] [ADDRESS]...
 
+  run a socks5 server as websocks client
+
 Options:
-  -P, --policy [AUTO|PROXY]
-  -S, --server TEXT          USERNAME:PASSWORD@HOST:PORT  [required]
-  -R, --rulefile TEXT        rule file absolute path
-  --help                     Show this message and exit.
+  -P, --proxy-policy [AUTO|PROXY|DIRECT|GFW]
+                                  AUTO: auto judge; PROXY: always proxy;
+                                  DIRECT: always direct; GFW: use rule list
+
+  -S, --server-url TEXT           websocket url with username and password
+  -R, --rulefile FILE             rule file absolute path
+  -c, --configuration TEXT
+  --help                          Show this message and exit.
 ```
 
 * `-P`: 决定 websocks client 的代理策略，默认为 AUTO。PROXY 模式为全部代理，此情况下任何经过 websocks client 的网络流量都会通过远程服务器转发。AUTO 模式则更适合普通上网需求，请参考[代理策略](https://github.com/abersheeran/websocks/wiki/%E4%BB%A3%E7%90%86%E8%A7%84%E5%88%99)。
 
 * `-R` 除 websocks 默认的黑白名单文件外，还可以指定自己的代理规则文件以适应不同网络环境。一般来说，不需要使用此选项。
 
-* `-S` 指定远程服务器，格式为 `USERNAME:PASSWORD@HOST:PORT`
+* `-S` 指定远程服务器，格式为 `[ws|wss]://USERNAME:PASSWORD@HOST:PORT(/PATH)`，一般来说 `/PATH` 参数可忽略，但若把 websocks 服务端部署在指定的 URL 下，则可使用此参数。
+
+* `-C` 可以指定配置文件路径，默认的配置文件路径在 `~/.websocks/config.yml` 中。配置文件主要用于固定启动参数，避免每次启动客户端都需要输入大串的命令，**这是一个可选项而不是必须项**。
+  - `proxy_policy` 参数决定代理策略。
+  - `rulefiles` 参数需要一个列表，用于自定义名单。
+  - `servers` 参数需要一个列表，用于定义多个服务器链接。
+  - `server_index` 需要一个自然数，用于指定客户端启动时使用 `servers` 中第几个链接(从 0 开始数起)。
 
 除上述选项外，还有命令行参数 `ADDRESS`，由于 `websocks client` 默认监听 `127.0.0.1:3128`，在某些情况下可能不适用，可以使用此参数更改监听的地址。例如 `websocks client -S USERNAME:PASSWORD@HOST:PORT 0.0.0.0 9999`
+
+### Server
 
 ```shell
 > websocks server --help
