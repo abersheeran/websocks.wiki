@@ -43,10 +43,12 @@ Options:
 * `-S` 指定远程服务器，格式为 `[ws|wss]://USERNAME:PASSWORD@HOST:PORT(/PATH)`，一般来说 `/PATH` 参数可忽略，但若把 websocks 服务端部署在指定的 URL 下，则可使用此参数。
 
 * `-C` 可以指定配置文件路径，默认的配置文件路径在 `~/.websocks/config.yml` 中。配置文件主要用于固定启动参数，避免每次启动客户端都需要输入大串的命令，**这是一个可选项而不是必须项**。
-  - `proxy_policy` 参数决定代理策略。
+  - `host` 决定监听的 host，默认 `127.0.0.1`。
+  - `port` 决定监听的端口，默认 `3128`。
+  - `proxy_policy` 参数决定代理策略，默认 `AUTO`。
   - `rulefiles` 参数需要一个列表，用于自定义名单。
   - `servers` 参数需要一个列表，用于定义多个服务器链接。
-  - `server_index` 需要一个自然数，用于指定客户端启动时使用 `servers` 中第几个链接(从 0 开始数起)。
+  - `server_index` 需要一个自然数，用于指定客户端启动时使用 `servers` 中第几个链接(从 0 开始数起)，默认 `0`。
 
 除上述选项外，还有命令行参数 `ADDRESS`，由于 `websocks client` 默认监听 `127.0.0.1:3128`，在某些情况下可能不适用，可以使用此参数更改监听的地址。例如 `websocks client -S USERNAME:PASSWORD@HOST:PORT 0.0.0.0 9999`
 
