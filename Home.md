@@ -1,6 +1,6 @@
 ## Install
 
-需在版本大于 3.6 的 Python 上安装。Windows/MacOS/Linux 均可。
+需在版本大于 3.7 的 Python 上安装。Windows/MacOS/Linux 均可。
 
 ```shell
 pip install -U websocks --user
