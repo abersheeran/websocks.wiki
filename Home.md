@@ -16,8 +16,6 @@ pip install -U git+https://github.com/abersheeran/websocks --user
 
 ## Command
 
-websocks 下有两个子命令——`client`、`server`
-
 ### Client
 
 ```shell
@@ -65,9 +63,38 @@ Options:
 
 与 `websocks client` 相同，`websocks server` 也允许使用 `ADDRESS` 参数更改默认的监听地址 `0.0.0.0 8765`。
 
+## Check
+
+```
+> websocks check --help
+Usage: websocks check [OPTIONS] HOST
+
+  Check whether the host needs pass proxy
+
+Options:
+  -R, --rulefile FILE  rule file absolute path
+  --help               Show this message and exit.
+```
+
+Check 命令可以帮助你测试代理规则文件对某一个域名的判断。例如 `websocks check baidu.com`
+
+## Download
+
+```
+> websocks download --help
+Usage: websocks download [OPTIONS] [gfw|white]...
+
+  Download rule file in local
+
+Options:
+  --help  Show this message and exit.
+```
+
+Download 命令用于更新 GFWList 仓库中的黑名单，以及 websocks 仓库中的白名单。
+
 ## Security
 
-应使用 nginx、caddy 等反向代理服务器进行反向代理(使用 WebSocket 的反向代理配置即可)，并**配置 TSL 证书**。
+应使用 nginx、caddy 等反向代理服务器进行反向代理(使用 WebSocket 的反向代理配置即可)，并**配置 TLS 证书**。
 
 ## TODO
 
@@ -75,10 +102,10 @@ Options:
 
 - [ ] 支持流量、网速、延迟等统计数据
 
-- [ ] web 端界面用于管理客户端与服务器
+- [ ] 提供 web 界面用于管理
 
 服务端：
 
 - [ ] 支持流量统计.
 
-- [ ] 提供 websocket 接口用于管理
+- [ ] 提供 web 界面用于管理
