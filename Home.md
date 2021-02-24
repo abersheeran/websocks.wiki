@@ -22,18 +22,21 @@ websocks 下有两个子命令——`client`、`server`
 
 ```shell
 > websocks client --help
-
 Usage: websocks client [OPTIONS] [ADDRESS]...
 
-  run a http server as websocks client
+  Create a http server as websocks client
 
 Options:
-  -P, --proxy-policy [AUTO|PROXY|DIRECT|GFW]
+  -P, --proxy-policy [AUTO|PROXY|DIRECT|BLACK|WHITE]
                                   AUTO: auto judge; PROXY: always proxy;
-                                  DIRECT: always direct; GFW: use rule list
+                                  DIRECT: always direct; BLACK: only proxy
+                                  black rules;
 
-  -S, --server-url TEXT           websocket url with username and password
+  -T, --tcp-server TEXT           websocket url with username and password
+                                  [required]
+
   -R, --rulefile FILE             rule file absolute path
+  -NS, --nameserver TEXT          set dns servers
   --help                          Show this message and exit.
 ```
 
@@ -41,7 +44,9 @@ Options:
 
 * `-R` 除 websocks 默认的黑白名单文件外，还可以指定自己的代理规则文件以适应不同网络环境。一般来说，不需要使用此选项。
 
-* `-S` 指定远程服务器，格式为 `[ws|wss]://USERNAME:PASSWORD@HOST:PORT(/PATH)`，一般来说 `/PATH` 参数可忽略，但若把 websocks 服务端部署在指定的 URL 下，则可使用此参数。
+* `-T` 指定远程服务器，格式为 `[ws|wss]://USERNAME:PASSWORD@HOST:PORT(/PATH)`，一般来说 `/PATH` 参数可忽略，但若把 websocks 服务端部署在指定的 URL 下，则可使用此参数。
+
+* `-NS` 此选项可令客户端使用指定 DNS 服务器用于解析域名，默认使用当前系统所使用的 DNS 服务器。
 
 除上述选项外，还有命令行参数 `ADDRESS`，由于 `websocks client` 默认监听 `127.0.0.1:3128`，在某些情况下可能不适用，可以使用此参数更改监听的地址。例如 `websocks client -S wss://USERNAME:PASSWORD@HOST:PORT 0.0.0.0 9999`
 
