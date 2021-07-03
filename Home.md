@@ -12,7 +12,7 @@ pip install -U websocks --user
 pip install -U git+https://github.com/abersheeran/websocks --user
 ```
 
-如果你需要使用带可视化界面的客户端，需要使用额外安装：`PySimpleGUIQt`。
+如果你需要使用带可视化界面的客户端，需要额外安装：`PySimpleGUIQt`。
 
 ## Command
 
